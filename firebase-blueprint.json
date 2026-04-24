@@ -1,0 +1,128 @@
+{
+  "entities": {
+    "School": {
+      "title": "School",
+      "description": "Definition of a school and its credentials",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "logo": { "type": "string" },
+        "address": { "type": "string" },
+        "adminUsername": { "type": "string" },
+        "adminPassword": { "type": "string" },
+        "teacherUsername": { "type": "string" },
+        "teacherPassword": { "type": "string" },
+        "parentUsername": { "type": "string" },
+        "parentPassword": { "type": "string" }
+      },
+      "required": ["id", "name"]
+    },
+    "Student": {
+      "title": "Student",
+      "description": "Definition of a student record",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "schoolId": { "type": "string" },
+        "name": { "type": "string" },
+        "class": { "type": "string" },
+        "rollNo": { "type": "string" },
+        "attendance": { "type": "number" },
+        "session": { "type": "string" }
+      },
+      "required": ["id", "schoolId", "name", "class"]
+    },
+    "Staff": {
+      "title": "Staff",
+      "description": "Definition of a staff member",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "schoolId": { "type": "string" },
+        "name": { "type": "string" },
+        "role": { "type": "string" },
+        "phone": { "type": "string" },
+        "email": { "type": "string" }
+      },
+      "required": ["id", "schoolId", "name", "role"]
+    },
+    "Notice": {
+      "title": "Notice",
+      "description": "School announcement",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "schoolId": { "type": "string" },
+        "title": { "type": "string" },
+        "content": { "type": "string" },
+        "date": { "type": "string" },
+        "author": { "type": "string" }
+      },
+      "required": ["id", "schoolId", "title", "content"]
+    },
+    "GalleryImage": {
+      "title": "GalleryImage",
+      "description": "Image in school gallery",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "schoolId": { "type": "string" },
+        "url": { "type": "string" },
+        "title": { "type": "string" },
+        "date": { "type": "string" }
+      },
+      "required": ["id", "schoolId", "url"]
+    },
+    "ResultRecord": {
+      "title": "ResultRecord",
+      "description": "Student exam result",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "schoolId": { "type": "string" },
+        "studentId": { "type": "string" },
+        "session": { "type": "string" },
+        "percentage": { "type": "number" }
+      },
+      "required": ["id", "schoolId", "studentId", "session"]
+    },
+    "Homework": {
+      "title": "Homework",
+      "description": "Student assignment",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "schoolId": { "type": "string" },
+        "class": { "type": "string" },
+        "subject": { "type": "string" },
+        "description": { "type": "string" },
+        "date": { "type": "string" }
+      },
+      "required": ["id", "schoolId", "class", "subject", "description"]
+    },
+    "ChatMessage": {
+      "title": "ChatMessage",
+      "description": "A message in the AI chat history",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "role": { "type": "string", "enum": ["user", "ai"] },
+        "text": { "type": "string" },
+        "timestamp": { "type": "number" }
+      },
+      "required": ["id", "userId", "role", "text", "timestamp"]
+    }
+  },
+  "firestore": {
+    "/schools/{schoolId}": { "schema": "School", "description": "School settings" },
+    "/students/{studentId}": { "schema": "Student", "description": "Student records" },
+    "/staff/{staffId}": { "schema": "Staff", "description": "Staff members" },
+    "/notices/{noticeId}": { "schema": "Notice", "description": "Announcements" },
+    "/gallery/{imageId}": { "schema": "GalleryImage", "description": "School photos" },
+    "/results/{resultId}": { "schema": "ResultRecord", "description": "Student results" },
+    "/homework/{homeworkId}": { "schema": "Homework", "description": "Assignments" },
+    "/chats/{chatId}": { "schema": "ChatMessage", "description": "AI chat history" }
+  }
+}

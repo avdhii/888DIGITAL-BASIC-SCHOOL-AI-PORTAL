@@ -1,0 +1,5 @@
+{
+  "name": "Digital Basic School AI Portal",
+  "description": "Empowering Basic Education with AI - A zero-cost, multi-school management app for Basic Schools, developed by Anil Bist.",
+  "requestFramePermissions": ["microphone"]
+}

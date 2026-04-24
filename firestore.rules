@@ -1,0 +1,76 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ===============================================================
+    // Assumed Data Model
+    // ===============================================================
+    //
+    // Collection: schools
+    // Fields: id, name, logo, address, adminUsername, adminPassword, etc.
+    //
+    // Collection: students
+    // Fields: id, schoolId, name, class, rollNo, attendance, etc.
+    //
+    // Collection: staff
+    // Fields: id, schoolId, name, role, phone, email, etc.
+    //
+    // Collection: notices
+    // Fields: id, schoolId, title, content, date, author, category
+    //
+    // Collection: gallery
+    // Fields: id, schoolId, url, title, date
+    //
+    // Collection: results
+    // Fields: id, schoolId, studentId, session, marks, totalObtained, etc.
+    //
+    // Collection: homework
+    // Fields: id, schoolId, class, subject, description, date
+    //
+    // ===============================================================
+
+    // Helper functions
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function isVerifiedOwner() {
+      return isAuthenticated() && request.auth.token.email == "bishtavdhi@gmail.com" && request.auth.token.email_verified == true;
+    }
+
+    function isValidString(val, maxLen) {
+      return val is string && val.size() <= maxLen;
+    }
+
+    function isValidSchool(data) {
+      return data.keys().hasAll(['id', 'name']) &&
+             isValidString(data.id, 100) &&
+             isValidString(data.name, 200);
+    }
+
+    function isValidStudent(data) {
+      return data.keys().hasAll(['id', 'schoolId', 'name', 'class']) &&
+             isValidString(data.id, 100) &&
+             isValidString(data.schoolId, 100) &&
+             isValidString(data.name, 100) &&
+             isValidString(data.class, 50);
+    }
+
+    function isValidStaff(data) {
+      return data.keys().hasAll(['id', 'schoolId', 'name', 'role']) &&
+             isValidString(data.id, 100) &&
+             isValidString(data.schoolId, 100) &&
+             isValidString(data.name, 100);
+    }
+
+    function isValidNotice(data) {
+      return data.keys().hasAll(['id', 'schoolId', 'title', 'content']) &&
+             isValidString(data.title, 200) &&
+             isValidString(data.content, 5000);
+    }
+
+    match /{document=**} {
+      allow read, write: if true;
+    }
+  }
+}
